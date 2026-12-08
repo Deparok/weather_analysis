@@ -1,4 +1,4 @@
-requests==2.30.0 #vuln
+requests==2.33.0 #vuln
 pandas<=2.0.3 #old
 matplotlib<=3.5.9 #old
 seaborn==0.13.2
