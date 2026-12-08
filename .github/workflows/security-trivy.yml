@@ -12,12 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run Trivy vulnerability scanner (fail on CRITICAL/HIGH)
+      - name: Run Trivy vulnerability scanner (fail on CRITICAL/HIGH/MEDIUM)
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'fs'
           scan-ref: '.'
           severity: 'CRITICAL,HIGH,MEDIUM'
-          exit-code: '1'               # Security Gate: fail при CRITICAL/HIGH[reference:29]
+          exit-code: '1'               # Security Gate: fail при CRITICAL/HIGH/MEDIUM
           format: 'table'
           output: 'trivy-results.txt'
