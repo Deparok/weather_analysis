@@ -1,0 +1,30 @@
+name: Security Scan (pip-audit)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  pip-audit-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pip-audit
+          pip install -r requirements.txt
+
+      - name: Run pip-audit (fail on any vulnerability)
+        run: |
+          pip-audit -r requirements.txt --desc
+        # pip-audit возвращает exit-code 1 при обнаружении уязвимостей[reference:27],
+        # что автоматически помечает шаг как failed.
