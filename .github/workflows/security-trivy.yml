@@ -17,7 +17,7 @@ jobs:
         with:
           scan-type: 'fs'
           scan-ref: '.'
-          severity: 'CRITICAL,HIGH'
+          severity: 'CRITICAL,HIGH,MEDIUM'
           exit-code: '1'               # Security Gate: fail при CRITICAL/HIGH[reference:29]
           format: 'table'
           output: 'trivy-results.txt'
