@@ -1,6 +1,6 @@
-requests<2.35.0 #vuln
-pandas<=3.1.2 #old
-matplotlib<=3.11.2 #old
+requests<2.31.0 #vuln
+pandas<=2.0.3 #old
+matplotlib<=3.5.9 #old
 seaborn==0.13.2
-openpyxl<3.1.6 #vuln
+openpyxl<2.4.1 #vuln
 
